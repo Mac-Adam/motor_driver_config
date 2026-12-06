@@ -156,6 +156,7 @@ typedef struct
     float   torque_constant_kt;      // Nm/A
     float   velocity_constant_kv;    // RPM/V
     float   align_voltage;           // V (voltage applied during sensor alignment)
+    bool    invert_direction;        // false = normal (+1), true = inverted (-1) at user/CAN boundary
 } MotorParams_t;
 
 typedef struct

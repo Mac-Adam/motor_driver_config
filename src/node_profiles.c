@@ -25,6 +25,7 @@ const ControllerConfig_t PROFILE_NODE_1 = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.008f,
@@ -63,6 +64,7 @@ const ControllerConfig_t PROFILE_NODE_2 = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.008f,
@@ -101,6 +103,7 @@ const ControllerConfig_t PROFILE_NODE_3 = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.008f,
@@ -139,6 +142,7 @@ const ControllerConfig_t PROFILE_NODE_4 = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.008f,
@@ -177,6 +181,7 @@ const ControllerConfig_t PROFILE_NODE_5 = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.008f,
@@ -218,6 +223,7 @@ const ControllerConfig_t PROFILE_M8325S = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.008f,
@@ -255,6 +261,7 @@ const ControllerConfig_t PROFILE_TL50M10 = {
         .torque_constant_kt   = 0.05f,
         .velocity_constant_kv = 130.0f,
         .align_voltage        = 1.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.64f,
@@ -292,6 +299,7 @@ const ControllerConfig_t PROFILE_GM2804 = {
         .torque_constant_kt   = 0.0306f,
         .velocity_constant_kv = 168.0f,
         .align_voltage        = 4.0f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 1.2f,
@@ -329,6 +337,7 @@ const ControllerConfig_t PROFILE_D5312S = {
         .torque_constant_kt   = 0.025f,
         .velocity_constant_kv = 330.0f,
         .align_voltage        = 0.5f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.32f,
@@ -366,6 +375,7 @@ const ControllerConfig_t PROFILE_TEST = {
         .torque_constant_kt   = 0.083f,
         .velocity_constant_kv = 100.0f,
         .align_voltage        = 0.6f,
+        .invert_direction     = false,
     },
     .gains = {
         .kp_id           = 0.011f,

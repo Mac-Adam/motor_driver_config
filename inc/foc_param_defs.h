@@ -23,6 +23,7 @@
     X(CAN_PARAM_MOTOR_KT,              0x0102, motor.torque_constant_kt,      CAN_PARAM_FLOAT,  CFG_DIRTY_LIMITS,                        0.0f,  10.0f,    "kt") \
     X(CAN_PARAM_MOTOR_KV,              0x0103, motor.velocity_constant_kv,    CAN_PARAM_FLOAT,  CFG_DIRTY_LIMITS,                        0.0f,  10000.0f, "kv") \
     X(CAN_PARAM_MOTOR_ALIGN_VOLTAGE,   0x0104, motor.align_voltage,           CAN_PARAM_FLOAT,  CFG_DIRTY_NONE,                          0.05f, 24.0f,    "align_voltage") \
+    X(CAN_PARAM_MOTOR_INVERT_DIR,      0x0105, motor.invert_direction,        CAN_PARAM_BOOL,   CFG_DIRTY_NONE,                          0.0f,  1.0f,     "invert_direction") \
     \
     /* Control Gains (0x0200..) */ \
     X(CAN_PARAM_GAIN_KP_ID,            0x0200, gains.kp_id,                   CAN_PARAM_FLOAT,  CFG_DIRTY_GAINS,                         0.0f,  1000.0f,   "kp_id") \
