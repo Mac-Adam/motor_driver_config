@@ -37,7 +37,7 @@
         .idriven_ls = DRV8353_IDRIVEN_600mA,                       \
         .drive_time = DRV8353_DRIVETIME_4000ns,                    \
         .dead_time  = DRV8353_DEADTIME_200ns,                      \
-        .ocp_level  = DRV8353_VDS_OCP_300mV,                       \
+        .ocp_level  = DRV8353_VDS_OCP_500mV,                       \
         .ocp_mode   = DRV8353_OCP_MODE_LATCHED,                    \
         .ocp_deg    = DRV8353_OCP_DEG_8us                          \
     }
