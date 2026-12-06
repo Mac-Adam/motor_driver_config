@@ -258,6 +258,21 @@ typedef enum
     CAN_PARAM_ERR_TIMEOUT      = 6
 } CAN_ParamStatus_t;
 
+static inline const char *CAN_ParamStatusToStr(uint8_t status)
+{
+    switch ((CAN_ParamStatus_t)status)
+    {
+        case CAN_PARAM_OK:               return "OK";
+        case CAN_PARAM_ERR_INVALID_ID:   return "ERR_INVALID_ID";
+        case CAN_PARAM_ERR_NOT_IDLE:     return "ERR_NOT_IDLE (stop motor first)";
+        case CAN_PARAM_ERR_OUT_OF_RANGE: return "ERR_OUT_OF_RANGE";
+        case CAN_PARAM_ERR_TYPE:         return "ERR_TYPE";
+        case CAN_PARAM_ERR_HW:           return "ERR_HW";
+        case CAN_PARAM_ERR_TIMEOUT:      return "ERR_TIMEOUT";
+        default:                         return "ERR_UNKNOWN";
+    }
+}
+
 typedef enum
 {
     CAN_CONFIG_CMD_APPLY         = 1,
