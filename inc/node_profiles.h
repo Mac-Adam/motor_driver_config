@@ -23,6 +23,12 @@
         .quadrature_mult = 4U                                      \
     }
 
+#define ENCODER_INC_1024                                           \
+    {                                                              \
+        .ppr             = 1024U,                                  \
+        .quadrature_mult = 4U                                      \
+    }
+
 /* =========================================================================
  * Wspólne szablony konfiguracji sprzętowej DRV8353
  * ========================================================================= */
@@ -117,6 +123,7 @@ extern const ControllerConfig_t PROFILE_M8325S;
 extern const ControllerConfig_t PROFILE_TL50M10;
 extern const ControllerConfig_t PROFILE_GM2804;
 extern const ControllerConfig_t PROFILE_D5312S;
+extern const ControllerConfig_t PROFILE_KUKIRIN;
 extern const ControllerConfig_t PROFILE_TEST;
 
 /* =========================================================================
@@ -151,7 +158,7 @@ const ControllerConfig_t *NodeProfiles_GetByRole(SlaveRole_t role);
 #if defined(NODE_PROFILE_1) || defined(NODE_PROFILE_2) || defined(NODE_PROFILE_3) || \
     defined(NODE_PROFILE_4) || defined(NODE_PROFILE_5) || defined(NODE_PROFILE_GM2804) || \
     defined(NODE_PROFILE_TL50M10) || defined(NODE_PROFILE_D5312S) || defined(NODE_PROFILE_M8325S) || \
-    defined(DEVICE_IS_SLAVE)
+    defined(NODE_PROFILE_KUKIRIN) || defined(DEVICE_IS_SLAVE)
 
 static inline const ControllerConfig_t *NodeProfiles_GetActive(void)
 {
@@ -173,6 +180,8 @@ static inline const ControllerConfig_t *NodeProfiles_GetActive(void)
     return &PROFILE_D5312S;
 #elif defined(NODE_PROFILE_M8325S)
     return &PROFILE_M8325S;
+#elif defined(NODE_PROFILE_KUKIRIN)
+    return &PROFILE_KUKIRIN;
 #else
     #error "No NODE_PROFILE_x defined! Select a CMake preset (node1-debug .. node5-debug)."
 #endif

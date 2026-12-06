@@ -375,6 +375,46 @@ const ControllerConfig_t PROFILE_D5312S = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
+/* 8-inch 48V servo hub motor wheel (Kukirin-style, 15 PP, 1024 PPR optical encoder) */
+const ControllerConfig_t PROFILE_KUKIRIN = {
+    .node_id      = ROBOT_NODE_ID_2,
+    .name         = "Kukirin 8in Hub 48V",
+    .encoder_type = ENCODER_INCREMENTAL,
+    .encoder_inc  = ENCODER_INC_1024,
+    .motor = {
+        .pole_pairs           = 15,
+        .torque_constant_kt   = 0.66f,   // ~8.27 / Kv (5 Nm @ ~7.6 A, 10 Nm peak @ ~15 A)
+        .velocity_constant_kv = 12.5f,   // ~600 RPM @ 48 V
+        .align_voltage        = 2.0f,
+        .invert_direction     = false,
+    },
+    .gains = {
+        .kp_id           = 0.50f,        // Conservative start before 'step d' identification
+        .ki_id           = 300.0f,
+        .kp_iq           = 0.50f,
+        .ki_iq           = 300.0f,
+        .kp_speed        = 0.020f,
+        .ki_speed        = 0.100f,
+        .kp_pos          = 5.0f,
+        .ki_pos          = 1.0f,
+        .pos_limit_rad_s = ROBOT_CFG_RPM_TO_RAD_S(300.0f),
+        .kp_fw           = 0.09155f,
+        .ki_fw           = 1500.0f,
+        .limit_fw        = 0.5f,
+    },
+    .limits = {
+        .voltage_supply         = 25.0f, // Lab PSU default; switch to 48.0f for 48V battery
+        .overvoltage_threshold  = 0.0f,  // 0 = auto (1.20 * voltage_supply)
+        .undervoltage_threshold = 0.0f,  // 0 = auto (0.70 * voltage_supply)
+        .current_limit_A        = 15.0f,
+        .speed_limit_rpm        = 0.0f,  // 0 = auto (0.75 * Kv * Vmax)
+        .motor_max_temp_c       = 60.0f,
+        .mosfet_max_temp_c      = 70.0f,
+    },
+    .brake_chopper = BRAKE_CHOPPER_DISABLED,
+    .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
+};
+
 const ControllerConfig_t PROFILE_TEST = {
     .node_id      = ROBOT_NODE_ID_2,
     .name         = "TEST profile",
@@ -430,6 +470,7 @@ static const NodeProfileEntry_t s_profile_registry[] = {
     { "d5312s",   &PROFILE_D5312S  },
     { "tl50m10",  &PROFILE_TL50M10 },
     { "gm2804",   &PROFILE_GM2804  },
+    { "kukirin",  &PROFILE_KUKIRIN },
     { "test",     &PROFILE_TEST    },
 };
 
