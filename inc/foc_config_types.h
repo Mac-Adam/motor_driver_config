@@ -205,9 +205,16 @@ typedef struct
 
 typedef struct
 {
+    uint32_t ppr;              // Pulses per revolution (default: 2048 for AMT102-V)
+    uint8_t  quadrature_mult;  // Counts per pulse (4 = TI12 quadrature, 2 = TI1)
+} IncrementalEncoderConfig_t;
+
+typedef struct
+{
     uint8_t              node_id;        // Default CAN Node ID (1..63)
     const char          *name;           // Human-readable profile name
     EncoderType_t        encoder_type;   // ENCODER_INCREMENTAL / ENCODER_AS5048A_ABSOLUTE
+    IncrementalEncoderConfig_t encoder_inc;
     MotorParams_t        motor;
     ControlGains_t       gains;
     LimitsConfig_t       limits;
