@@ -375,24 +375,24 @@ const ControllerConfig_t PROFILE_D5312S = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* 8-inch 48V servo hub motor wheel (Kukirin-style, 15 PP, 1024 PPR optical encoder) */
+/* 8-inch 48V servo hub motor wheel (Kukirin-style, 15 PP, 10240 PPR -> 40960 CPR) */
 const ControllerConfig_t PROFILE_KUKIRIN = {
     .node_id      = ROBOT_NODE_ID_2,
     .name         = "Kukirin 8in Hub 48V",
     .encoder_type = ENCODER_INCREMENTAL,
-    .encoder_inc  = ENCODER_INC_1024,
+    .encoder_inc  = ENCODER_INC_10240,
     .motor = {
         .pole_pairs           = 15,
         .torque_constant_kt   = 0.66f,   // ~8.27 / Kv (5 Nm @ ~7.6 A, 10 Nm peak @ ~15 A)
         .velocity_constant_kv = 12.5f,   // ~600 RPM @ 48 V
-        .align_voltage        = 2.0f,
+        .align_voltage        = 4.0f,
         .invert_direction     = false,
     },
     .gains = {
-        .kp_id           = 0.50f,        // Conservative start before 'step d' identification
-        .ki_id           = 300.0f,
-        .kp_iq           = 0.50f,
-        .ki_iq           = 300.0f,
+        .kp_id           = 1.20f,        // Tuned from 10kHz step test (Rs~0.255 Ohm, Ls~0.48 mH)
+        .ki_id           = 700.0f,
+        .kp_iq           = 1.20f,
+        .ki_iq           = 700.0f,
         .kp_speed        = 0.020f,
         .ki_speed        = 0.100f,
         .kp_pos          = 5.0f,
