@@ -17,19 +17,16 @@
 #define ROBOT_NODE_ID_4     4U
 #define ROBOT_NODE_ID_5     5U
 
-/* Semantic aliases matching active robot roles */
-#define ROBOT_NODE_ID_FLYWHEEL     ROBOT_NODE_ID_1
-#define ROBOT_NODE_ID_DRIVE_WHEEL  ROBOT_NODE_ID_2
-
 /**
  * @brief Definicja logicznych ról dla każdego silnika w robocie.
  */
 typedef enum
 {
-    FLYWHEEL = 0, // Koło zamachowe
-    // MOTOR_LEFT,
-    // MOTOR_RIGHT,
-    DRIVE_WHEEL,
+    MOTOR_REACTION_FRONT = 0,
+    MOTOR_REACTION_BACK,
+    MOTOR_DRIVE,
+    MOTOR_LEG_LEFT,
+    MOTOR_LEG_RIGHT,
     NUM_SLAVES    // Liczba aktywnych Slave'ów
 } SlaveRole_t;
 
@@ -37,6 +34,7 @@ typedef enum
  * @brief Tablica mapująca rolę logiczną na CAN Node ID.
  */
 extern const uint8_t SLAVE_NODE_IDS[NUM_SLAVES];
+extern const char *const SLAVE_ROLE_NAMES[NUM_SLAVES];
 
 /**
  * @brief Znajduje rolę slave'a na podstawie jego CAN Node ID.

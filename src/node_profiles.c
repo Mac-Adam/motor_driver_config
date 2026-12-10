@@ -15,10 +15,10 @@
  * Profile sterowników węzłów (NODE 1..5)
  * ========================================================================= */
 
-/* NODE 1: Flywheel */
+/* NODE 1: Front reaction */
 const ControllerConfig_t PROFILE_NODE_1 = {
-    .node_id      = ROBOT_NODE_ID_FLYWHEEL,
-    .name         = "NODE_1 (Flywheel / M8325S)",
+    .node_id      = ROBOT_NODE_ID_1,
+    .name         = "Front reaction",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -55,10 +55,10 @@ const ControllerConfig_t PROFILE_NODE_1 = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 2: Drive Wheel */
+/* NODE 2: Rear reaction */
 const ControllerConfig_t PROFILE_NODE_2 = {
-    .node_id      = ROBOT_NODE_ID_DRIVE_WHEEL,
-    .name         = "NODE_2 (Drive / M8325S)",
+    .node_id      = ROBOT_NODE_ID_2,
+    .name         = "Rear reaction",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -95,10 +95,10 @@ const ControllerConfig_t PROFILE_NODE_2 = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 3 */
+/* NODE 3: Drive */
 const ControllerConfig_t PROFILE_NODE_3 = {
     .node_id      = ROBOT_NODE_ID_3,
-    .name         = "NODE_3 (M8325S template)",
+    .name         = "Drive",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -135,10 +135,10 @@ const ControllerConfig_t PROFILE_NODE_3 = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 4 */
+/* NODE 4: Left leg */
 const ControllerConfig_t PROFILE_NODE_4 = {
     .node_id      = ROBOT_NODE_ID_4,
-    .name         = "NODE_4",
+    .name         = "Left leg",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -175,10 +175,10 @@ const ControllerConfig_t PROFILE_NODE_4 = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 5 */
+/* NODE 5: Right leg */
 const ControllerConfig_t PROFILE_NODE_5 = {
     .node_id      = ROBOT_NODE_ID_5,
-    .name         = "NODE_5",
+    .name         = "Right leg",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -460,7 +460,7 @@ const ControllerConfig_t PROFILE_TEST = {
 
 static const NodeProfileEntry_t s_profile_registry[] = {
     { "flywheel", &PROFILE_NODE_1  },
-    { "drive",    &PROFILE_NODE_2  },
+    { "drive",    &PROFILE_NODE_3  },
     { "node1",    &PROFILE_NODE_1  },
     { "node2",    &PROFILE_NODE_2  },
     { "node3",    &PROFILE_NODE_3  },
@@ -510,6 +510,13 @@ const ControllerConfig_t *NodeProfiles_FindByName(const char *cli_name)
             return s_profile_registry[i].config;
         }
     }
+    for (SlaveRole_t role = 0; role < NUM_SLAVES; ++role)
+    {
+        if (prv_streq_nocase(SLAVE_ROLE_NAMES[role], cli_name))
+        {
+            return NodeProfiles_GetByRole(role);
+        }
+    }
     return NULL;
 }
 
@@ -517,8 +524,11 @@ const ControllerConfig_t *NodeProfiles_GetByRole(SlaveRole_t role)
 {
     switch (role)
     {
-        case FLYWHEEL:    return &PROFILE_NODE_1;
-        case DRIVE_WHEEL: return &PROFILE_NODE_2;
-        default:          return NULL;
+        case MOTOR_REACTION_FRONT: return &PROFILE_NODE_1;
+        case MOTOR_REACTION_BACK:  return &PROFILE_NODE_2;
+        case MOTOR_DRIVE:          return &PROFILE_NODE_3;
+        case MOTOR_LEG_LEFT:       return &PROFILE_NODE_4;
+        case MOTOR_LEG_RIGHT:      return &PROFILE_NODE_5;
+        default:                   return NULL;
     }
 }

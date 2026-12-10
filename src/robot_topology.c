@@ -7,10 +7,19 @@
 #include "robot_topology.h"
 
 const uint8_t SLAVE_NODE_IDS[NUM_SLAVES] = {
-    [FLYWHEEL]    = ROBOT_NODE_ID_FLYWHEEL,
-    // [MOTOR_LEFT]  = 2,
-    // [MOTOR_RIGHT] = 3,
-    [DRIVE_WHEEL] = ROBOT_NODE_ID_DRIVE_WHEEL
+    [MOTOR_REACTION_FRONT] = ROBOT_NODE_ID_1,
+    [MOTOR_REACTION_BACK]  = ROBOT_NODE_ID_2,
+    [MOTOR_DRIVE]         = ROBOT_NODE_ID_3,
+    [MOTOR_LEG_LEFT]      = ROBOT_NODE_ID_4,
+    [MOTOR_LEG_RIGHT]     = ROBOT_NODE_ID_5,
+};
+
+const char *const SLAVE_ROLE_NAMES[NUM_SLAVES] = {
+    [MOTOR_REACTION_FRONT] = "reaction_front",
+    [MOTOR_REACTION_BACK]  = "reaction_back",
+    [MOTOR_DRIVE]         = "drive",
+    [MOTOR_LEG_LEFT]      = "leg_left",
+    [MOTOR_LEG_RIGHT]     = "leg_right",
 };
 
 SlaveRole_t RobotTopology_GetRoleFromId(uint8_t node_id)
