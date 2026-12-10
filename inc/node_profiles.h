@@ -153,7 +153,7 @@ const NodeProfileEntry_t *NodeProfiles_GetAll(size_t *out_count);
 const ControllerConfig_t *NodeProfiles_FindByName(const char *cli_name);
 
 /**
- * @brief Zwraca domyślny profil dla podanej roli robota (np. FLYWHEEL -> PROFILE_NODE_1).
+ * @brief Zwraca domyślny profil dla podanej roli robota (np. MOTOR_REACTION_FRONT -> PROFILE_NODE_1).
  */
 const ControllerConfig_t *NodeProfiles_GetByRole(SlaveRole_t role);
 

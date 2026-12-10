@@ -15,90 +15,71 @@
  * Profile sterowników węzłów (NODE 1..5)
  * ========================================================================= */
 
-/* NODE 1: Flywheel */
+/* The two reaction wheels share the Tarot motor and tuning with the bench template. */
+#define TAROT_TL50M10_MOTOR {                               \
+        .pole_pairs           = 14,                         \
+        .torque_constant_kt   = 0.0636f,                    \
+        .velocity_constant_kv = 130.0f,                     \
+        .align_voltage        = 1.5f,                       \
+        .invert_direction     = false,                      \
+    }
+
+#define TAROT_TL50M10_GAINS {                               \
+        .kp_id           = 0.20f,                           \
+        .ki_id           = 740.0f,                          \
+        .kp_iq           = 0.20f,                           \
+        .ki_iq           = 740.0f,                          \
+        .kp_speed        = 0.00089f,                        \
+        .ki_speed        = 0.001f,                          \
+        .kp_pos          = 10.0f,                           \
+        .ki_pos          = 2.0f,                            \
+        .pos_limit_rad_s = ROBOT_CFG_RPM_TO_RAD_S(1000.0f), \
+        .kp_fw           = 0.09155f,                        \
+        .ki_fw           = 1500.0f,                         \
+        .limit_fw        = 0.5f,                            \
+    }
+
+/* Keep the 48 V robot limits independent of the 25 V bench supply and Kv. */
+#define WHEEL_E_REACTION_LIMITS {                           \
+        .voltage_supply         = 48.0f,                    \
+        .overvoltage_threshold  = 52.0f,                    \
+        .undervoltage_threshold = 33.6f,                    \
+        .current_limit_A        = 5.0f,                     \
+        .speed_limit_rpm        = 3420.0f,                  \
+        .motor_max_temp_c       = 60.0f,                    \
+        .mosfet_max_temp_c      = 70.0f,                    \
+    }
+
+/* NODE 1: Front reaction */
 const ControllerConfig_t PROFILE_NODE_1 = {
-    .node_id      = ROBOT_NODE_ID_FLYWHEEL,
-    .name         = "NODE_1 (Flywheel / M8325S)",
-    .encoder_type = ENCODER_INCREMENTAL,
-    .encoder_inc  = ENCODER_INC_DEFAULT_2048,
-    .motor = {
-        .pole_pairs           = 20,
-        .torque_constant_kt   = 0.083f,
-        .velocity_constant_kv = 100.0f,
-        .align_voltage        = 0.5f,
-        .invert_direction     = false,
-    },
-    .gains = {
-        .kp_id           = 0.008f,
-        .ki_id           = 10.0f,
-        .kp_iq           = 0.008f,
-        .ki_iq           = 10.0f,
-        .kp_speed        = 0.00089f,
-        .ki_speed        = 0.001f,
-        .kp_pos          = 10.0f,
-        .ki_pos          = 2.0f,
-        .pos_limit_rad_s = ROBOT_CFG_RPM_TO_RAD_S(1000.0f),
-        .kp_fw           = 0.09155f,
-        .ki_fw           = 1500.0f,
-        .limit_fw        = 0.5f,
-    },
-    .limits = {
-        .voltage_supply         = 25.0f,
-        .overvoltage_threshold  = 0.0f, // 0 = auto (1.20 * voltage_supply)
-        .undervoltage_threshold = 0.0f, // 0 = auto (0.70 * voltage_supply)
-        .current_limit_A        = 10.0f,
-        .speed_limit_rpm        = 0.0f, // 0 = auto (0.75 * Kv * Vmax)
-        .motor_max_temp_c       = 60.0f,
-        .mosfet_max_temp_c      = 70.0f,
-    },
-    .brake_chopper = BRAKE_CHOPPER_LAB_25V,
+    .node_id       = ROBOT_NODE_ID_1,
+    .name          = "Front reaction",
+    .encoder_type  = ENCODER_INCREMENTAL,
+    .encoder_inc   = ENCODER_INC_DEFAULT_2048,
+    .motor         = TAROT_TL50M10_MOTOR,
+    .gains         = TAROT_TL50M10_GAINS,
+    .limits        = WHEEL_E_REACTION_LIMITS,
+    .brake_chopper = BRAKE_CHOPPER_DISABLED,
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 2: Drive Wheel */
+/* NODE 2: Rear reaction */
 const ControllerConfig_t PROFILE_NODE_2 = {
-    .node_id      = ROBOT_NODE_ID_DRIVE_WHEEL,
-    .name         = "NODE_2 (Drive / M8325S)",
-    .encoder_type = ENCODER_INCREMENTAL,
-    .encoder_inc  = ENCODER_INC_DEFAULT_2048,
-    .motor = {
-        .pole_pairs           = 20,
-        .torque_constant_kt   = 0.083f,
-        .velocity_constant_kv = 100.0f,
-        .align_voltage        = 0.5f,
-        .invert_direction     = false,
-    },
-    .gains = {
-        .kp_id           = 0.008f,
-        .ki_id           = 10.0f,
-        .kp_iq           = 0.008f,
-        .ki_iq           = 10.0f,
-        .kp_speed        = 0.00089f,
-        .ki_speed        = 0.001f,
-        .kp_pos          = 10.0f,
-        .ki_pos          = 2.0f,
-        .pos_limit_rad_s = ROBOT_CFG_RPM_TO_RAD_S(1000.0f),
-        .kp_fw           = 0.09155f,
-        .ki_fw           = 1500.0f,
-        .limit_fw        = 0.5f,
-    },
-    .limits = {
-        .voltage_supply         = 25.0f,
-        .overvoltage_threshold  = 0.0f,
-        .undervoltage_threshold = 0.0f,
-        .current_limit_A        = 10.0f,
-        .speed_limit_rpm        = 0.0f,
-        .motor_max_temp_c       = 60.0f,
-        .mosfet_max_temp_c      = 70.0f,
-    },
-    .brake_chopper = BRAKE_CHOPPER_LAB_25V,
+    .node_id       = ROBOT_NODE_ID_2,
+    .name          = "Rear reaction",
+    .encoder_type  = ENCODER_INCREMENTAL,
+    .encoder_inc   = ENCODER_INC_DEFAULT_2048,
+    .motor         = TAROT_TL50M10_MOTOR,
+    .gains         = TAROT_TL50M10_GAINS,
+    .limits        = WHEEL_E_REACTION_LIMITS,
+    .brake_chopper = BRAKE_CHOPPER_DISABLED,
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 3 */
+/* NODE 3: Drive */
 const ControllerConfig_t PROFILE_NODE_3 = {
     .node_id      = ROBOT_NODE_ID_3,
-    .name         = "NODE_3 (M8325S template)",
+    .name         = "Drive",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -135,10 +116,10 @@ const ControllerConfig_t PROFILE_NODE_3 = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 4 */
+/* NODE 4: Left leg */
 const ControllerConfig_t PROFILE_NODE_4 = {
     .node_id      = ROBOT_NODE_ID_4,
-    .name         = "NODE_4",
+    .name         = "Left leg",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -175,10 +156,10 @@ const ControllerConfig_t PROFILE_NODE_4 = {
     .drv8353       = DRV8353_CFG_HIGH_POWER_20V,
 };
 
-/* NODE 5 */
+/* NODE 5: Right leg */
 const ControllerConfig_t PROFILE_NODE_5 = {
     .node_id      = ROBOT_NODE_ID_5,
-    .name         = "NODE_5",
+    .name         = "Right leg",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
     .motor = {
@@ -263,27 +244,8 @@ const ControllerConfig_t PROFILE_TL50M10 = {
     .name         = "TL50M10 template",
     .encoder_type = ENCODER_INCREMENTAL,
     .encoder_inc  = ENCODER_INC_DEFAULT_2048,
-    .motor = {
-        .pole_pairs           = 14,
-        .torque_constant_kt   = 0.0636f,
-        .velocity_constant_kv = 130.0f,
-        .align_voltage        = 1.5f,
-        .invert_direction     = false,
-    },
-    .gains = {
-        .kp_id           = 0.20f,
-        .ki_id           = 740.0f,
-        .kp_iq           = 0.20f,
-        .ki_iq           = 740.0f,
-        .kp_speed        = 0.00089f,
-        .ki_speed        = 0.001f,
-        .kp_pos          = 10.0f,
-        .ki_pos          = 2.0f,
-        .pos_limit_rad_s = ROBOT_CFG_RPM_TO_RAD_S(1000.0f),
-        .kp_fw           = 0.09155f,
-        .ki_fw           = 1500.0f,
-        .limit_fw        = 0.5f,
-    },
+    .motor        = TAROT_TL50M10_MOTOR,
+    .gains        = TAROT_TL50M10_GAINS,
     .limits = {
         .voltage_supply         = 25.0f,
         .overvoltage_threshold  = 0.0f,
@@ -460,7 +422,7 @@ const ControllerConfig_t PROFILE_TEST = {
 
 static const NodeProfileEntry_t s_profile_registry[] = {
     { "flywheel", &PROFILE_NODE_1  },
-    { "drive",    &PROFILE_NODE_2  },
+    { "drive",    &PROFILE_NODE_3  },
     { "node1",    &PROFILE_NODE_1  },
     { "node2",    &PROFILE_NODE_2  },
     { "node3",    &PROFILE_NODE_3  },
@@ -510,6 +472,13 @@ const ControllerConfig_t *NodeProfiles_FindByName(const char *cli_name)
             return s_profile_registry[i].config;
         }
     }
+    for (SlaveRole_t role = 0; role < NUM_SLAVES; ++role)
+    {
+        if (prv_streq_nocase(SLAVE_ROLE_NAMES[role], cli_name))
+        {
+            return NodeProfiles_GetByRole(role);
+        }
+    }
     return NULL;
 }
 
@@ -517,8 +486,11 @@ const ControllerConfig_t *NodeProfiles_GetByRole(SlaveRole_t role)
 {
     switch (role)
     {
-        case FLYWHEEL:    return &PROFILE_NODE_1;
-        case DRIVE_WHEEL: return &PROFILE_NODE_2;
-        default:          return NULL;
+        case MOTOR_REACTION_FRONT: return &PROFILE_NODE_1;
+        case MOTOR_REACTION_BACK:  return &PROFILE_NODE_2;
+        case MOTOR_DRIVE:          return &PROFILE_NODE_3;
+        case MOTOR_LEG_LEFT:       return &PROFILE_NODE_4;
+        case MOTOR_LEG_RIGHT:      return &PROFILE_NODE_5;
+        default:                   return NULL;
     }
 }

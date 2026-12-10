@@ -18,6 +18,14 @@ Master projects only depend on `stm32_can_lib` + `motor_driver_config` and never
 
 ## How Configuration Works
 
+### Wheel-E reaction wheels
+
+Nodes 1 (front) and 2 (rear) use the Tarot TL50M10 motor settings and current
+gains with a 2,048 PPR incremental encoder in ×4 mode. Their 48 V profiles use
+33.6 V and 52 V cutoffs, a 5 A current limit, a fixed 3,420 rpm speed limit
+and a disabled brake chopper. The standalone `tl50m10` template retains its
+25 V bench limits. Select `reaction_front` or `reaction_back` for the robot.
+
 ### 1. Compile-Time Selection (Slave)
 Slave firmware selects its default profile via CMake preset (`-DNODE_PROFILE=NODE_PROFILE_1..5` or a motor template such as `NODE_PROFILE_D5312S`). On boot, `ControllerConfig_Init(NodeProfiles_GetActive())` checks the reserved Flash config page first:
 - if a valid CRC32-protected saved config exists in Flash, it loads it into `g_cfg` (preserving the compile-time `node_id`),
